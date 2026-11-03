@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dil Macerası – İspanyolca · Almanca · İtalyanca</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>🌍 Dil Macerası</h1>
+  <p class="sub">En çok kullanılan 200 kelimeyle A1'den B1'e — eğlenerek!</p>
+  <nav id="langTabs" class="tabs"></nav>
+</header>
+
+<main>
+  <nav id="modeTabs" class="tabs small">
+    <button data-mode="cards" class="active">🃏 Ezber Kartları</button>
+    <button data-mode="list">📖 Kelime Listesi</button>
+    <button data-mode="quiz">🎯 Quiz</button>
+    <button data-mode="lessons">🧭 Dersler (A1→B1)</button>
+    <button data-mode="dialogs">💬 Diyaloglar</button>
+  </nav>
+
+  <section id="stats" class="stats"></section>
+  <section id="view"></section>
+</main>
+
+<footer>İlerlemen tarayıcında saklanır · 🔊 ile telaffuzu dinle</footer>
+
+<script src="data/es.js"></script>
+<script src="data/de.js"></script>
+<script src="data/it.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

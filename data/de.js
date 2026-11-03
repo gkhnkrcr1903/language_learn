@@ -1,0 +1,337 @@
+window.LANG_DATA = window.LANG_DATA || {};
+LANG_DATA.de = {
+  name: "Almanca", flag: "🇩🇪", voice: "de-DE",
+  cats: {
+    "Selamlaşma & Kalıplar": [
+      ["Hallo", "merhaba", "Hallo! Wie geht's?", "Merhaba! Nasılsın?"],
+      ["Tschüss", "hoşça kal", "Tschüss, bis morgen!", "Hoşça kal, yarın görüşürüz!", "Resmi: Auf Wiedersehen."],
+      ["Danke", "teşekkürler", "Danke schön!", "Çok teşekkürler!"],
+      ["Bitte", "lütfen / rica ederim / buyurun", "Ein Wasser, bitte. — Bitte schön!", "Bir su lütfen. — Buyurun!", "İsviçre çakısı kelime: lütfen, rica ederim, buyurun, efendim?"],
+      ["Entschuldigung", "affedersiniz / pardon", "Entschuldigung, wo ist der Bahnhof?", "Affedersiniz, gar nerede?"],
+      ["Es tut mir leid", "üzgünüm", "Es tut mir leid, ich bin zu spät.", "Üzgünüm, geç kaldım."],
+      ["ja", "evet", "Ja, gerne!", "Evet, memnuniyetle!"],
+      ["nein", "hayır", "Nein, danke.", "Hayır, teşekkürler."],
+      ["Guten Morgen", "günaydın", "Guten Morgen! Gut geschlafen?", "Günaydın! İyi uyudun mu?"],
+      ["Guten Tag", "iyi günler", "Guten Tag, Frau Schmidt.", "İyi günler Bayan Schmidt."],
+      ["Guten Abend", "iyi akşamlar", "Guten Abend, meine Damen und Herren.", "İyi akşamlar bayanlar baylar."],
+      ["Gute Nacht", "iyi geceler", "Gute Nacht, schlaf gut!", "İyi geceler, iyi uykular!"],
+      ["Wie geht's?", "nasılsın?", "Wie geht es Ihnen?", "Nasılsınız? (resmi)"],
+      ["gut", "iyi", "Mir geht's gut, danke.", "İyiyim, teşekkürler."],
+      ["schlecht", "kötü", "Mir geht es schlecht.", "Kendimi kötü hissediyorum."],
+      ["genau", "aynen / tam olarak", "— Du kommst aus Izmir? — Genau!", "— İzmirli misin? — Aynen!", "Almanların favori onay kelimesi."],
+      ["klar", "tabii / anlaşıldı", "Alles klar!", "Her şey tamam / Anlaşıldı!"],
+      ["Willkommen", "hoş geldiniz", "Herzlich willkommen in Berlin!", "Berlin'e hoş geldiniz!"],
+      ["Freut mich", "memnun oldum", "Freut mich, Sie kennenzulernen.", "Tanıştığıma memnun oldum."],
+      ["Bis später", "sonra görüşürüz", "Bis später, Leute!", "Sonra görüşürüz millet!"]
+    ],
+    "Zamirler & Soru Kelimeleri": [
+      ["ich", "ben", "Ich komme aus der Türkei.", "Türkiye'den geliyorum."],
+      ["du", "sen", "Du bist sehr nett.", "Çok naziksin."],
+      ["er / sie / es", "o (erkek / kadın / nötr)", "Er ist Lehrer, sie ist Ärztin.", "O öğretmen, o (kadın) doktor."],
+      ["Sie", "siz (resmi)", "Können Sie mir helfen?", "Bana yardım edebilir misiniz?", "Hep büyük harfle!"],
+      ["wir", "biz", "Wir wohnen in Hamburg.", "Hamburg'da oturuyoruz."],
+      ["ihr", "siz (samimi çoğul)", "Habt ihr Zeit?", "Vaktiniz var mı?"],
+      ["sie (çoğul)", "onlar", "Sie spielen Fußball.", "Onlar futbol oynuyor."],
+      ["mein", "benim", "Das ist mein Bruder.", "Bu benim kardeşim.", "Dişil/çoğul: meine."],
+      ["dein", "senin", "Wie ist dein Name?", "Adın ne?"],
+      ["sein / ihr", "onun (erkek / kadın)", "Sein Auto ist neu.", "Onun arabası yeni."],
+      ["was", "ne", "Was machst du?", "Ne yapıyorsun?"],
+      ["wer", "kim", "Wer ist das?", "Bu kim?", "Dikkat: 'wer' = kim, 'wo' = nerede!"],
+      ["wo", "nerede", "Wo wohnst du?", "Nerede oturuyorsun?", "Nereye: wohin, nereden: woher."],
+      ["wann", "ne zaman", "Wann fährt der Zug?", "Tren ne zaman kalkıyor?"],
+      ["wie", "nasıl", "Wie heißt du?", "Adın ne?"],
+      ["warum", "neden", "Warum lernst du Deutsch?", "Neden Almanca öğreniyorsun?"],
+      ["wie viel", "ne kadar", "Wie viel kostet das?", "Bu ne kadar?"],
+      ["welcher", "hangi", "Welcher Bus fährt zum Zentrum?", "Merkeze hangi otobüs gidiyor?"],
+      ["das", "bu / o", "Das ist super!", "Bu süper!"],
+      ["man", "insan (genel özne)", "Wie sagt man das auf Deutsch?", "Bu Almanca nasıl denir?"]
+    ],
+    "Temel Fiiller": [
+      ["sein", "olmak", "Ich bin müde.", "Yorgunum.", "bin, bist, ist, sind, seid, sind."],
+      ["haben", "sahip olmak", "Ich habe Hunger.", "Acıktım. (Açlığım var)", "habe, hast, hat, haben, habt, haben."],
+      ["werden", "olmak (dönüşmek) / -ecek", "Ich werde Arzt.", "Doktor olacağım."],
+      ["machen", "yapmak", "Was machst du heute?", "Bugün ne yapıyorsun?"],
+      ["gehen", "gitmek (yürüyerek)", "Ich gehe nach Hause.", "Eve gidiyorum."],
+      ["kommen", "gelmek", "Woher kommst du?", "Nerelisin?"],
+      ["können", "-ebilmek", "Kannst du mir helfen?", "Bana yardım edebilir misin?", "Modal fiil: ikinci fiil sona gider!"],
+      ["wollen", "istemek", "Ich will schlafen.", "Uyumak istiyorum.", "Kibar hali: ich möchte."],
+      ["möchten", "istemek (kibar)", "Ich möchte einen Kaffee.", "Bir kahve istiyorum."],
+      ["müssen", "zorunda olmak", "Ich muss arbeiten.", "Çalışmak zorundayım."],
+      ["sagen", "söylemek", "Was sagst du?", "Ne diyorsun?"],
+      ["wissen", "bilmek", "Ich weiß es nicht.", "Bilmiyorum."],
+      ["sehen", "görmek", "Wir sehen uns morgen!", "Yarın görüşürüz!"],
+      ["geben", "vermek", "Es gibt ein Problem.", "Bir sorun var.", "'Es gibt' = var (there is)."],
+      ["sprechen", "konuşmak", "Sprechen Sie Englisch?", "İngilizce konuşuyor musunuz?"],
+      ["essen", "yemek", "Wir essen um sieben.", "Yedide yemek yeriz."],
+      ["trinken", "içmek", "Ich trinke gern Tee.", "Çay içmeyi severim."],
+      ["wohnen", "oturmak / ikamet etmek", "Ich wohne in München.", "Münih'te oturuyorum."],
+      ["kennen", "tanımak", "Kennst du Anna?", "Anna'yı tanıyor musun?"],
+      ["mögen", "sevmek / hoşlanmak", "Ich mag Katzen.", "Kedileri severim."]
+    ],
+    "Günlük Fiiller": [
+      ["arbeiten", "çalışmak", "Ich arbeite bei Siemens.", "Siemens'te çalışıyorum."],
+      ["lernen", "öğrenmek", "Ich lerne jeden Tag Deutsch.", "Her gün Almanca öğreniyorum."],
+      ["schlafen", "uyumak", "Hast du gut geschlafen?", "İyi uyudun mu?"],
+      ["fahren", "(araçla) gitmek / sürmek", "Ich fahre mit dem Bus.", "Otobüsle gidiyorum."],
+      ["kaufen", "satın almak", "Ich kaufe Brot.", "Ekmek alıyorum."],
+      ["bezahlen", "ödemek", "Kann ich mit Karte bezahlen?", "Kartla ödeyebilir miyim?"],
+      ["suchen", "aramak", "Ich suche meinen Schlüssel.", "Anahtarımı arıyorum."],
+      ["finden", "bulmak / bence", "Ich finde das gut.", "Bence bu iyi.", "Fikir bildirmek için harika!"],
+      ["anrufen", "telefonla aramak", "Ich rufe dich später an.", "Seni sonra ararım.", "Ayrılan fiil: 'an' sona gider."],
+      ["warten", "beklemek", "Warte mal!", "Bekle bir!"],
+      ["verstehen", "anlamak", "Ich verstehe nicht.", "Anlamıyorum."],
+      ["denken", "düşünmek", "Ich denke, du hast recht.", "Bence haklısın."],
+      ["glauben", "inanmak / sanmak", "Ich glaube schon.", "Sanırım öyle."],
+      ["öffnen", "açmak", "Wann öffnet der Laden?", "Dükkan ne zaman açılıyor?"],
+      ["schließen", "kapatmak", "Bitte schließen Sie die Tür.", "Lütfen kapıyı kapatın."],
+      ["beginnen", "başlamak", "Der Film beginnt um acht.", "Film sekizde başlıyor."],
+      ["helfen", "yardım etmek", "Kann ich Ihnen helfen?", "Size yardım edebilir miyim?", "Dativ alır: helfen + dir/Ihnen."],
+      ["aufstehen", "kalkmak", "Ich stehe um sechs Uhr auf.", "Altıda kalkarım."],
+      ["brauchen", "ihtiyacı olmak", "Ich brauche Hilfe.", "Yardıma ihtiyacım var."],
+      ["spielen", "oynamak / çalmak", "Die Kinder spielen draußen.", "Çocuklar dışarıda oynuyor."]
+    ],
+    "Zaman & Sayılar": [
+      ["heute", "bugün", "Heute ist Montag.", "Bugün pazartesi."],
+      ["morgen", "yarın", "Bis morgen!", "Yarın görüşürüz!", "'der Morgen' = sabah."],
+      ["gestern", "dün", "Gestern war ich im Kino.", "Dün sinemadaydım."],
+      ["jetzt", "şimdi", "Ich habe jetzt keine Zeit.", "Şimdi vaktim yok."],
+      ["immer", "her zaman", "Du bist immer pünktlich.", "Her zaman dakiksin."],
+      ["nie", "asla", "Ich trinke nie Alkohol.", "Asla alkol içmem."],
+      ["manchmal", "bazen", "Manchmal koche ich.", "Bazen yemek yaparım."],
+      ["der Tag", "gün", "Schönen Tag noch!", "İyi günler dilerim!"],
+      ["die Woche", "hafta", "Nächste Woche habe ich Urlaub.", "Gelecek hafta iznim var."],
+      ["der Monat", "ay", "Letzten Monat.", "Geçen ay."],
+      ["das Jahr", "yıl", "Frohes neues Jahr!", "Mutlu yıllar!"],
+      ["die Uhr", "saat", "Wie spät ist es? Es ist drei Uhr.", "Saat kaç? Saat üç."],
+      ["die Zeit", "zaman / vakit", "Hast du Zeit?", "Vaktin var mı?"],
+      ["der Abend", "akşam", "Am Abend gehen wir aus.", "Akşam dışarı çıkıyoruz."],
+      ["eins, zwei, drei", "bir, iki, üç", "Ich habe drei Kinder.", "Üç çocuğum var."],
+      ["vier, fünf, sechs", "dört, beş, altı", "Wir sind sechs Personen.", "Altı kişiyiz."],
+      ["sieben, acht, neun, zehn", "yedi, sekiz, dokuz, on", "Um neun Uhr.", "Saat dokuzda."],
+      ["hundert", "yüz", "Das kostet hundert Euro.", "Bu yüz euro.", "21 = einundzwanzig (bir-ve-yirmi)! 🤯"],
+      ["früh", "erken", "Ich gehe früh ins Bett.", "Erken yatarım."],
+      ["das Wochenende", "hafta sonu", "Schönes Wochenende!", "İyi hafta sonları!"]
+    ],
+    "Yemek & Alışveriş": [
+      ["das Wasser", "su", "Ein stilles Wasser, bitte.", "Bir sade su lütfen.", "'Sprudel' = maden suyu."],
+      ["der Kaffee", "kahve", "Einen Kaffee mit Milch.", "Sütlü bir kahve."],
+      ["das Brot", "ekmek", "Deutsches Brot ist lecker.", "Alman ekmeği lezzetli."],
+      ["das Essen", "yemek", "Das Essen ist fertig!", "Yemek hazır!"],
+      ["das Frühstück", "kahvaltı", "Was gibt's zum Frühstück?", "Kahvaltıda ne var?"],
+      ["das Abendessen", "akşam yemeği", "Das Abendessen ist um sieben.", "Akşam yemeği yedide."],
+      ["die Rechnung", "hesap / fatura", "Die Rechnung, bitte.", "Hesap lütfen.", "Restoranda: 'Zahlen, bitte!' da olur."],
+      ["das Fleisch", "et", "Ich esse kein Fleisch.", "Et yemem."],
+      ["der Fisch", "balık", "Der Fisch ist frisch.", "Balık taze."],
+      ["das Obst", "meyve", "Ich kaufe Obst und Gemüse.", "Meyve sebze alıyorum."],
+      ["der Wein", "şarap", "Ein Glas Rotwein, bitte.", "Bir kadeh kırmızı şarap lütfen."],
+      ["das Bier", "bira", "Zwei Bier, bitte. Prost!", "İki bira lütfen. Şerefe!"],
+      ["das Geld", "para", "Ich habe kein Geld.", "Param yok."],
+      ["der Preis", "fiyat", "Der Preis ist gut.", "Fiyat iyi."],
+      ["billig", "ucuz", "Das ist billig.", "Bu ucuz."],
+      ["teuer", "pahalı", "Zu teuer!", "Çok pahalı!"],
+      ["der Laden", "dükkan", "Der Laden ist sonntags zu.", "Dükkan pazarları kapalı.", "Almanya'da pazar günü her yer kapalı! 😴"],
+      ["der Tisch", "masa", "Ein Tisch für zwei, bitte.", "İki kişilik masa lütfen."],
+      ["lecker", "lezzetli", "Das ist sehr lecker!", "Bu çok lezzetli!"],
+      ["die Milch", "süt", "Kaffee ohne Milch.", "Sütsüz kahve."]
+    ],
+    "Ev, Şehir & Yolculuk": [
+      ["das Haus", "ev", "Ich bin zu Hause.", "Evdeyim.", "Eve: nach Hause, evde: zu Hause."],
+      ["die Wohnung", "daire", "Ich suche eine Wohnung.", "Daire arıyorum."],
+      ["die Straße", "sokak / cadde", "Ich wohne in der Goethestraße.", "Goethe Caddesi'nde oturuyorum.", "ß = 'ss'."],
+      ["die Stadt", "şehir", "Berlin ist eine große Stadt.", "Berlin büyük bir şehir."],
+      ["das Land", "ülke / kırsal", "Deutschland ist ein schönes Land.", "Almanya güzel bir ülke."],
+      ["die Arbeit", "iş", "Ich gehe zur Arbeit.", "İşe gidiyorum."],
+      ["das Auto", "araba", "Mein Auto ist kaputt.", "Arabam bozuk."],
+      ["der Zug", "tren", "Der Zug hat Verspätung.", "Tren rötarlı.", "Klasik Alman şikayeti 🚆"],
+      ["der Bahnhof", "tren garı", "Wo ist der Bahnhof?", "Gar nerede?"],
+      ["der Flughafen", "havalimanı", "Wie komme ich zum Flughafen?", "Havalimanına nasıl giderim?"],
+      ["die Fahrkarte", "bilet", "Eine Fahrkarte nach Köln, bitte.", "Köln'e bir bilet lütfen."],
+      ["das Hotel", "otel", "Ich habe ein Zimmer reserviert.", "Bir oda ayırttım."],
+      ["das Zimmer", "oda", "Das Zimmer ist sauber.", "Oda temiz."],
+      ["die Toilette", "tuvalet", "Wo ist die Toilette?", "Tuvalet nerede?"],
+      ["rechts", "sağ", "Gehen Sie nach rechts.", "Sağa gidin."],
+      ["links", "sol", "Die Bank ist links.", "Banka solda."],
+      ["geradeaus", "dümdüz", "Immer geradeaus.", "Hep dümdüz."],
+      ["nah", "yakın", "Ist es nah?", "Yakın mı?"],
+      ["weit", "uzak", "Es ist nicht weit.", "Uzak değil."],
+      ["hier / dort", "burada / orada", "Hier ist es schön.", "Burası güzel."]
+    ],
+    "İnsanlar & Aile": [
+      ["der Mensch", "insan", "Er ist ein guter Mensch.", "O iyi bir insan."],
+      ["die Leute", "insanlar", "Hier sind viele Leute.", "Burada çok insan var."],
+      ["der Freund", "arkadaş / erkek arkadaş", "Das ist mein Freund Tom.", "Bu arkadaşım Tom.", "'Ein Freund von mir' = (sadece) bir arkadaşım."],
+      ["die Familie", "aile", "Meine Familie wohnt in Ankara.", "Ailem Ankara'da oturuyor."],
+      ["der Vater", "baba", "Mein Vater ist Ingenieur.", "Babam mühendis."],
+      ["die Mutter", "anne", "Meine Mutter kocht gern.", "Annem yemek yapmayı sever."],
+      ["die Eltern", "ebeveyn", "Meine Eltern sind in Rente.", "Ailem emekli."],
+      ["der Bruder", "erkek kardeş", "Ich habe einen Bruder.", "Bir erkek kardeşim var."],
+      ["die Schwester", "kız kardeş", "Meine Schwester studiert.", "Kız kardeşim üniversitede okuyor."],
+      ["das Kind", "çocuk", "Die Kinder sind in der Schule.", "Çocuklar okulda."],
+      ["der Mann", "adam / koca", "Mein Mann heißt Peter.", "Kocamın adı Peter."],
+      ["die Frau", "kadın / eş / Bayan", "Frau Müller ist meine Chefin.", "Bayan Müller benim patronum."],
+      ["der Name", "isim", "Mein Name ist Ayşe.", "Adım Ayşe."],
+      ["Herr", "Bay", "Guten Tag, Herr Weber.", "İyi günler Bay Weber."],
+      ["der Kollege", "iş arkadaşı", "Meine Kollegen sind nett.", "İş arkadaşlarım nazik."],
+      ["der Arzt", "doktor", "Ich muss zum Arzt.", "Doktora gitmem lazım."],
+      ["der Nachbar", "komşu", "Unser Nachbar ist laut.", "Komşumuz gürültücü."],
+      ["der Chef", "patron", "Der Chef ist im Urlaub.", "Patron izinde."],
+      ["der Kopf", "baş", "Ich habe Kopfschmerzen.", "Başım ağrıyor."],
+      ["krank", "hasta", "Ich bin krank.", "Hastayım."]
+    ],
+    "Sıfatlar": [
+      ["groß", "büyük / uzun boylu", "Er ist sehr groß.", "O çok uzun boylu."],
+      ["klein", "küçük", "Eine kleine Wohnung.", "Küçük bir daire."],
+      ["neu", "yeni", "Ich habe ein neues Handy.", "Yeni bir telefonum var.", "Cep telefonu = Handy! 📱"],
+      ["alt", "eski / yaşlı", "Wie alt bist du?", "Kaç yaşındasın?"],
+      ["schön", "güzel", "Was für ein schöner Tag!", "Ne güzel bir gün!"],
+      ["glücklich", "mutlu", "Ich bin so glücklich.", "Çok mutluyum."],
+      ["traurig", "üzgün", "Warum bist du traurig?", "Neden üzgünsün?"],
+      ["müde", "yorgun", "Ich bin total müde.", "Çok yorgunum."],
+      ["einfach", "kolay / basit", "Das ist ganz einfach.", "Bu çok kolay."],
+      ["schwer", "zor / ağır", "Deutsch ist nicht so schwer!", "Almanca o kadar zor değil!"],
+      ["wichtig", "önemli", "Das ist sehr wichtig.", "Bu çok önemli."],
+      ["richtig", "doğru", "Das ist richtig.", "Bu doğru."],
+      ["falsch", "yanlış", "Die Antwort ist falsch.", "Cevap yanlış."],
+      ["viel", "çok", "Ich habe viel Arbeit.", "Çok işim var."],
+      ["wenig", "az", "Ich habe wenig Zeit.", "Az vaktim var."],
+      ["alle", "herkes / hepsi", "Alle sind da.", "Herkes burada."],
+      ["warm", "sıcak / ılık", "Heute ist es warm.", "Bugün hava sıcak."],
+      ["kalt", "soğuk", "Mir ist kalt.", "Üşüyorum.", "'Ich bin kalt' deme, 'Mir ist kalt' de!"],
+      ["schnell", "hızlı", "Du sprichst zu schnell.", "Çok hızlı konuşuyorsun."],
+      ["langsam", "yavaş", "Bitte langsam!", "Yavaş lütfen!"]
+    ],
+    "Bağlaçlar, Edatlar & Zarflar": [
+      ["und", "ve", "Kaffee und Kuchen.", "Kahve ve pasta.", "Alman öğleden sonra ritüeli ☕🍰"],
+      ["oder", "veya", "Tee oder Kaffee?", "Çay mı kahve mi?"],
+      ["aber", "ama", "Es ist teuer, aber gut.", "Pahalı ama iyi."],
+      ["weil", "çünkü", "Ich komme nicht, weil ich krank bin.", "Gelmiyorum çünkü hastayım.", "weil → fiil EN SONA gider!"],
+      ["wenn", "eğer / -dığında", "Wenn es regnet, bleibe ich zu Hause.", "Yağmur yağarsa evde kalırım."],
+      ["dass", "-dığı (ki)", "Ich weiß, dass du recht hast.", "Haklı olduğunu biliyorum."],
+      ["auch", "de / da", "Ich auch!", "Ben de!"],
+      ["nicht", "değil", "Ich verstehe das nicht.", "Bunu anlamıyorum."],
+      ["kein", "hiç / değil (isimle)", "Ich habe keine Zeit.", "Vaktim yok.", "İsmi olumsuzlarken 'kein'."],
+      ["sehr", "çok", "Sehr gut!", "Çok iyi!"],
+      ["mehr", "daha fazla", "Noch mehr, bitte.", "Biraz daha lütfen."],
+      ["mit", "ile", "Ich fahre mit dem Zug.", "Trenle gidiyorum.", "Hep Dativ!"],
+      ["ohne", "-sız", "Ohne Zucker, bitte.", "Şekersiz lütfen."],
+      ["für", "için", "Das ist für dich.", "Bu senin için."],
+      ["in", "içinde / -e", "Ich bin in der Küche.", "Mutfaktayım."],
+      ["aus", "-den (köken)", "Ich komme aus Istanbul.", "İstanbul'danım."],
+      ["zu", "-e (kişi/yer)", "Ich gehe zum Arzt.", "Doktora gidiyorum.", "zu + dem = zum, zu + der = zur."],
+      ["schon", "zaten / bile", "Bist du schon fertig?", "Bitirdin mi bile?"],
+      ["noch", "hâlâ / daha", "Noch nicht.", "Henüz değil."],
+      ["also", "yani / o halde", "Also, gehen wir!", "O halde, gidelim!", "İngilizce 'also' değil, 'so' demek!"]
+    ]
+  },
+  lessons: [
+    ["A1", "Okunuş: birkaç kural, sonra kolay!",
+      `<table><tr><th>Yazılış</th><th>Okunuş</th><th>Örnek</th></tr>
+      <tr><td>ei</td><td>ay</td><td>nein → nayn</td></tr>
+      <tr><td>ie</td><td>uzun i</td><td>Liebe → liibe</td></tr>
+      <tr><td>eu / äu</td><td>oy</td><td>Freund → froynd</td></tr>
+      <tr><td>sch</td><td>ş</td><td>schön → şön</td></tr>
+      <tr><td>w</td><td>v</td><td>Wasser → vasser</td></tr>
+      <tr><td>v</td><td>f</td><td>Vater → fater</td></tr>
+      <tr><td>z</td><td>ts</td><td>Zeit → tsayt</td></tr>
+      <tr><td>ß</td><td>ss</td><td>Straße → ştrasse</td></tr></table>
+      <p>Bonus: <b>st/sp</b> kelime başında 'şt/şp': Stadt → ştat. Ü ve Ö tıpkı Türkçedeki gibi! 🇹🇷</p>`,
+      [["'nein' nasıl okunur?", ["neyn", "nayn", "nin"], 1, "ei = ay"],
+       ["'Wasser' nasıl başlar?", ["v sesi", "w sesi", "f sesi"], 0],
+       ["'Zeit' içindeki z?", ["z", "ts", "s"], 1]]],
+    ["A1", "sein & haben + kişi zamirleri",
+      `<table><tr><th></th><th>sein (olmak)</th><th>haben (sahip olmak)</th></tr>
+      <tr><td>ich</td><td>bin</td><td>habe</td></tr><tr><td>du</td><td>bist</td><td>hast</td></tr>
+      <tr><td>er/sie/es</td><td>ist</td><td>hat</td></tr><tr><td>wir</td><td>sind</td><td>haben</td></tr>
+      <tr><td>ihr</td><td>seid</td><td>habt</td></tr><tr><td>sie/Sie</td><td>sind</td><td>haben</td></tr></table>
+      <p>Normal fiiller: lern<b>e</b>, lern<b>st</b>, lern<b>t</b>, lern<b>en</b>, lern<b>t</b>, lern<b>en</b>.</p>`,
+      [["Du ___ mein Freund.", ["bist", "ist", "bin"], 0],
+       ["Wir ___ zwei Kinder.", ["hat", "haben", "habt"], 1],
+       ["Er ___ (lernen) Deutsch.", ["lernt", "lernst", "lerne"], 0]]],
+    ["A1", "Der, die, das: Artikel macerası",
+      `<p>Her ismin bir cinsiyeti var: <b>der</b> (eril), <b>die</b> (dişil), <b>das</b> (nötr). Çoğul hep <b>die</b>.</p>
+      <p>💡 İpuçları: -ung, -heit, -keit, -ion → <b>die</b> · -chen, -lein → <b>das</b> · günler, aylar → <b>der</b>.</p>
+      <p>Altın kural: kelimeyi <b>artikeliyle birlikte</b> ezberle! "Tisch" değil, "der Tisch".</p>`,
+      [["___ Wohnung", ["der", "die", "das"], 1, "-ung → die"],
+       ["___ Mädchen", ["der", "die", "das"], 2, "-chen → das (evet, kız çocuğu nötr! 😅)"],
+       ["___ Montag", ["der", "die", "das"], 0, "Günler → der"]]],
+    ["A1", "Kelime sırası: fiil hep 2. sırada!",
+      `<p>Almanca cümlede çekimli fiil <b>2. pozisyonda</b> durur:</p>
+      <p><i>Ich <b>gehe</b> heute ins Kino.</i> → <i>Heute <b>gehe</b> ich ins Kino.</i></p>
+      <p>Evet/hayır sorusunda fiil başa: <i><b>Gehst</b> du ins Kino?</i></p>
+      <p>Modal fiilde ikinci fiil sona: <i>Ich <b>kann</b> gut <b>schwimmen</b>.</i></p>`,
+      [["Doğru cümle hangisi?", ["Heute ich arbeite.", "Heute arbeite ich.", "Arbeite heute ich."], 1],
+       ["'Kahve içmek istiyorum' doğru sıra?", ["Ich will trinken Kaffee.", "Ich will Kaffee trinken.", "Ich Kaffee will trinken."], 1],
+       ["Soru: 'Sen geliyor musun?'", ["Du kommst?", "Kommst du?", "Kommen du?"], 1]]],
+    ["A2", "Akkusativ: 'einen' nereden çıktı?",
+      `<p>Nesne (ne'yi/kimi) olunca sadece <b>eril</b> artikel değişir: der → <b>den</b>, ein → <b>einen</b>.</p>
+      <p><i>Der Hund ist süß.</i> → <i>Ich habe <b>einen</b> Hund.</i> · <i>Ich sehe <b>den</b> Mann.</i></p>
+      <p>die / das / çoğul değişmez. 🎉</p>`,
+      [["Ich möchte ___ Kaffee. (der Kaffee)", ["ein", "einen", "eine"], 1],
+       ["Ich kaufe ___ Brot. (das Brot)", ["ein", "einen", "eine"], 0],
+       ["Siehst du ___ Frau?", ["den", "die", "der"], 1]]],
+    ["A2", "Perfekt: konuşmada geçmiş zaman",
+      `<p>Günlük Almancada geçmiş = <b>haben/sein + Partizip II</b> (sonda):</p>
+      <p><i>Ich <b>habe</b> Pizza <b>gegessen</b>.</i> · <i>Wir <b>sind</b> nach Berlin <b>gefahren</b>.</i></p>
+      <p>Partizip: <b>ge</b>…<b>t</b> (gemacht, gekauft) veya <b>ge</b>…<b>en</b> (gegessen, gesehen).</p>
+      <p>Hareket/değişim → <b>sein</b>: gehen, fahren, kommen, fliegen.</p>`,
+      [["Ich ___ gestern Fußball gespielt.", ["bin", "habe", "hat"], 1],
+       ["Wir ___ nach Paris geflogen.", ["haben", "sind", "ist"], 1, "Hareket → sein"],
+       ["'machen' Partizip II?", ["gemachen", "gemacht", "machte"], 1]]],
+    ["A2", "Ayrılan fiiller (trennbare Verben)",
+      `<p>Bazı fiillerin ön eki cümlenin sonuna uçar: ✈️</p>
+      <p><b>an</b>rufen → Ich rufe dich morgen <b>an</b>. · <b>auf</b>stehen → Ich stehe um 7 <b>auf</b>. · <b>ein</b>kaufen → Wir kaufen heute <b>ein</b>.</p>`,
+      [["Ich ___ um sieben ___. (aufstehen)", ["aufstehe / –", "stehe / auf", "stehe / an"], 1],
+       ["Ruf mich bitte ___!", ["an", "auf", "ein"], 0],
+       ["'einkaufen' ne demek?", ["alışveriş yapmak", "içeri girmek", "satmak"], 0]]],
+    ["B1", "Yan cümleler: weil, dass, wenn → fiil sona!",
+      `<p>Yan cümlede çekimli fiil <b>en sona</b> gider:</p>
+      <p><i>Ich lerne Deutsch, weil ich in Berlin arbeiten <b>möchte</b>.</i><br>
+      <i>Ich glaube, dass er morgen <b>kommt</b>.</i><br>
+      <i>Wenn ich Zeit <b>habe</b>, rufe ich dich an.</i> (Yan cümle önde → ana cümlede fiil başa!)</p>`,
+      [["Ich bleibe zu Hause, weil ich krank ___.", ["bin", "ist", "sein"], 0],
+       ["Doğrusu?", ["Ich weiß, dass du hast recht.", "Ich weiß, dass du recht hast.", "Ich weiß, du dass recht hast."], 1],
+       ["Wenn es regnet, ___ ich zu Hause.", ["ich bleibe", "bleibe", "bleiben"], 1]]],
+    ["B1", "Dativ: kime? nerede?",
+      `<p>Dativ = 'kime / nerede'. der → <b>dem</b>, die → <b>der</b>, das → <b>dem</b>, çoğul → <b>den</b>(+n).</p>
+      <p>Hep Dativ alan edatlar: <b>mit, nach, bei, seit, von, zu, aus</b>.</p>
+      <p><i>Ich fahre mit <b>dem</b> Bus.</i> · <i>Ich gebe <b>der</b> Frau das Buch.</i> · <i>Mir ist kalt.</i></p>`,
+      [["Ich wohne bei ___ Eltern.", ["die", "den", "der"], 1, "Çoğul Dativ → den"],
+       ["Ich spreche mit ___ Chef.", ["den", "dem", "der"], 1],
+       ["'Bana yardım et' → Hilf ___!", ["mich", "mir", "ich"], 1]]],
+    ["B1", "Konjunktiv II: kibar istek ve hayaller",
+      `<p><b>würde + mastar</b> = -erdim: <i>Ich <b>würde</b> gern reisen.</i><br>
+      Sık kalıplar: <b>hätte</b> (olsaydı), <b>wäre</b> (olsaydım), <b>könnte</b> (-ebilseydim).</p>
+      <p><i>Wenn ich Zeit <b>hätte</b>, <b>würde</b> ich mehr lesen.</i><br>
+      Kibarlık: <i><b>Könnten</b> Sie mir helfen?</i> · <i>Ich <b>hätte</b> gern ein Bier.</i></p>`,
+      [["Wenn ich reich ___, würde ich reisen.", ["bin", "wäre", "war"], 1],
+       ["Kibar: '___ Sie das Fenster öffnen?'", ["Können", "Könnten", "Konnten"], 1],
+       ["'Ich hätte gern...' ne demek?", ["…almak isterdim", "…vardı", "…alacağım"], 0]]]
+  ],
+  dialogs: [
+    { title: "🥐 Fırında", lines: [
+      ["A", "Guten Morgen! Was darf's sein?", "Günaydın! Ne alırsınız?"],
+      ["B", "Ich hätte gern zwei Brötchen und eine Brezel.", "İki küçük ekmek ve bir brezel istiyorum."],
+      ["A", "Sonst noch etwas?", "Başka bir şey?"],
+      ["B", "Nein, danke. Das war's.", "Hayır teşekkürler, bu kadar."],
+      ["A", "Das macht drei Euro zwanzig.", "Üç euro yirmi sent eder."],
+      ["B", "Stimmt so!", "Üstü kalsın!"]]},
+    { title: "🚆 Garda", lines: [
+      ["A", "Entschuldigung, wann fährt der nächste Zug nach Köln?", "Affedersiniz, Köln'e bir sonraki tren ne zaman?"],
+      ["B", "Um 14:30 Uhr von Gleis 5.", "14:30'da, 5. perondan."],
+      ["A", "Muss ich umsteigen?", "Aktarma yapmam gerekiyor mu?"],
+      ["B", "Nein, der Zug fährt direkt.", "Hayır, tren direkt gidiyor."]]},
+    { title: "👋 Tanışma", lines: [
+      ["A", "Hallo, ich bin Lukas. Und du?", "Merhaba, ben Lukas. Ya sen?"],
+      ["B", "Ich heiße Zeynep. Freut mich!", "Adım Zeynep. Memnun oldum!"],
+      ["A", "Woher kommst du?", "Nerelisin?"],
+      ["B", "Aus der Türkei. Ich wohne seit einem Jahr in Berlin.", "Türkiye'den. Bir yıldır Berlin'de oturuyorum."],
+      ["A", "Und was machst du beruflich?", "Peki mesleğin ne?"],
+      ["B", "Ich bin Krankenschwester.", "Hemşireyim."]]},
+    { title: "🏠 Ev aramak (B1)", lines: [
+      ["A", "Ich rufe wegen der Wohnung an. Ist sie noch frei?", "Daire için arıyorum. Hâlâ boş mu?"],
+      ["B", "Ja. Sie hat zwei Zimmer und einen Balkon.", "Evet. İki odası ve balkonu var."],
+      ["A", "Wie hoch ist die Miete?", "Kira ne kadar?"],
+      ["B", "800 Euro warm. Wann würden Sie sie gern besichtigen?", "Isınma dahil 800 euro. Ne zaman görmek istersiniz?"],
+      ["A", "Wenn es möglich wäre, morgen Nachmittag.", "Mümkünse yarın öğleden sonra."]]}
+  ]
+};
