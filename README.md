@@ -1,6 +1,6 @@
 ﻿# 🌍 Dil Macerası
 
-İspanyolca, Almanca, İtalyanca ve Fransızca'yı en çok kullanılan 200 kelimeyle A1'den B1'e öğreten, bağımlılıksız tek sayfa web uygulaması.
+İspanyolca, Almanca, İtalyanca ve Fransızca'yı en çok kullanılan 250 kelimeyle A1'den B1'e öğreten, bağımlılıksız tek sayfa web uygulaması.
 
 - 🃏 **Ezber kartları** – Leitner kutu sistemi (0–5), klavye: Boşluk = çevir, → biliyorum, ← tekrar
 - 📖 **Kelime listesi** – kategori filtresi ve arama, her kelimede örnek cümle + kullanım ipucu
