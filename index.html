@@ -5,22 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#e4572e">
 <title>Dil Macerası – İspanyolca · Almanca · İtalyanca · Fransızca</title>
-<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <header class="top">
-  <div class="brand">🌍 <b>Dil Macerası</b><span class="sub">200 kelimeyle A1 → B1</span></div>
-  <nav id="langTabs" class="langs"></nav>
+  <div class="top-in">
+    <div class="brand"><span class="logo">🌍</span><div><b>Dil Macerası</b><span class="sub">200 kelimeyle A1 → B1</span></div></div>
+    <nav id="langTabs" class="langs"></nav>
+  </div>
+  <nav id="modeTabs" class="modes">
+    <button data-mode="cards" class="active"><i>🃏</i><span>Kartlar</span></button>
+    <button data-mode="list"><i>📖</i><span>Kelimeler</span></button>
+    <button data-mode="quiz"><i>🎯</i><span>Quiz</span></button>
+    <button data-mode="phrases"><i>⭐</i><span>Cümleler</span></button>
+    <button data-mode="lessons"><i>🧭</i><span>Dersler</span></button>
+    <button data-mode="dialogs"><i>💬</i><span>Diyalog</span></button>
+    <button data-mode="translate"><i>🔁</i><span>Çevirici</span></button>
+  </nav>
 </header>
-
-<nav id="modeTabs" class="modes">
-  <button data-mode="cards" class="active"><i>🃏</i><span>Kartlar</span></button>
-  <button data-mode="list"><i>📖</i><span>Kelimeler</span></button>
-  <button data-mode="quiz"><i>🎯</i><span>Quiz</span></button>
-  <button data-mode="phrases"><i>⭐</i><span>Cümleler</span></button>
-  <button data-mode="lessons"><i>🧭</i><span>Dersler</span></button>
-  <button data-mode="dialogs"><i>💬</i><span>Diyalog</span></button>
-</nav>
 
 <main>
   <section id="stats" class="stats"></section>
@@ -28,10 +33,10 @@
   <footer>İlerlemen tarayıcında saklanır · 🔊 ile telaffuzu dinle</footer>
 </main>
 
-<script src="data/es.js"></script>
-<script src="data/de.js"></script>
-<script src="data/it.js"></script>
-<script src="data/fr.js"></script>
-<script src="app.js"></script>
+<script src="data/es.js?v=4"></script>
+<script src="data/de.js?v=4"></script>
+<script src="data/it.js?v=4"></script>
+<script src="data/fr.js?v=4"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

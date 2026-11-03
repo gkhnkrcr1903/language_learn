@@ -44,11 +44,11 @@ function renderStats() {
   const pct = Math.round(known / all.length * 100);
   const level = pct < 25 ? "A1 🐣" : pct < 55 ? "A2 🐥" : pct < 85 ? "B1 yolunda 🦅" : "B1 🏆";
   document.getElementById("stats").innerHTML = `
-    <div class="stat">Görülen: <b>${seen}</b>/${all.length}</div>
-    <div class="stat">Ezberlenen: <b>${known}</b></div>
-    <div class="stat">Seviye: <b>${level}</b></div>
-    <div class="stat">Quiz rekoru: <b>${load("best_" + state.lang, 0)}/10</b></div>
-    <div class="bar"><i style="width:${pct}%"></i></div>`;
+    <div class="prog">
+      <div class="prog-h"><span>${LANG_DATA[state.lang].name} · <b>${level}</b></span><span class="pct">%${pct}</span></div>
+      <div class="bar"><i style="width:${pct}%"></i></div>
+      <div class="nums"><span><b>${seen}</b>görülen</span><span><b>${known}</b>ezber</span><span><b>${load("best_" + state.lang, 0)}/10</b>quiz rekoru</span></div>
+    </div>`;
 }
 
 function catSelect() {
@@ -185,10 +185,50 @@ function renderPhrases() {
     <div class="m">${esc(tr)}</div>${tip ? `<small>💡 ${esc(tip)}</small>` : ""}</div>`).join("")}</div>`;
 }
 
+// --- Çevirici: MyMemory ücretsiz API (anahtarsız, istek başına ~500 karakter) ---
+function renderTranslate() {
+  const L = LANG_DATA[state.lang], tr = state.trDir === "tr";
+  const from = tr ? "Türkçe" : L.name, to = tr ? L.name : "Türkçe";
+  return `<div class="translator">
+    <div class="tr-head"><span class="pill">${esc(from)}</span>
+      <button class="swap" data-act="swapDir" title="Yönü değiştir">⇄</button><span class="pill">${esc(to)}</span></div>
+    <textarea id="trIn" maxlength="500" placeholder="${tr ? "Türkçe bir cümle yaz…" : L.name + " bir cümle yaz… (ör. " + esc(L.phrases[0][0]) + ")"}">${esc(state.trText || "")}</textarea>
+    <div class="tr-actions"><small id="trCount">${(state.trText || "").length}/500</small>
+      <button class="btn acc" data-act="translate">Çevir ✨</button></div>
+    <div id="trOut" class="tr-out">${state.trOut || `<span class="muted">Çeviri burada görünecek.</span>`}</div>
+    <small class="muted">Metin çeviri için MyMemory servisine gönderilir. Otomatik çeviri hatalı olabilir; kelime listesindeki örneklerle karşılaştır 😉</small>
+  </div>`;
+}
+async function translate() {
+  const text = document.getElementById("trIn").value.trim();
+  state.trText = text;
+  if (!text) return;
+  const code = state.lang, pair = state.trDir === "tr" ? `tr|${code}` : `${code}|tr`;
+  const out = document.getElementById("trOut");
+  out.innerHTML = `<span class="muted">Çevriliyor… ⏳</span>`;
+  try {
+    const r = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${pair}`).then(r => r.json());
+    if (r.responseStatus !== 200) throw new Error(r.responseDetails);
+    const res = r.responseData.translatedText, foreign = state.trDir === "tr" ? res : text;
+    // Çevrilen cümlede geçen, uygulamadaki kelimeleri göster
+    const words = foreign.toLowerCase().split(/[^\p{L}']+/u);
+    const ARTICLES = new Set(["el", "la", "los", "las", "der", "die", "das", "il", "lo", "le", "les", "un", "une", "de", "di", "a", "à"]);
+    const hits = WORDS[code].filter(w => w.w.toLowerCase().replace(/^l'/, "").split(/[\s/,()…?¿!¡]+/)
+      .some(p => p.length > 1 && !ARTICLES.has(p) && words.includes(p)));
+    state.trOut = `<div class="tr-res">${esc(res)} ${state.trDir === "tr" ? sayBtn(res) : ""}</div>` +
+      (hits.length ? `<div class="tr-hits"><b>Bu cümledeki bildiğin/öğreneceğin kelimeler:</b>${hits.slice(0, 8).map(w =>
+        `<span class="chip">${esc(w.w)} = ${esc(w.tr)}</span>`).join("")}</div>` : "");
+  } catch (e) {
+    state.trOut = `<span class="bad-t">Çeviri şu an yapılamadı (günlük limit dolmuş ya da bağlantı yok). Biraz sonra tekrar dene.</span>`;
+  }
+  if (state.mode === "translate") out.innerHTML = state.trOut;
+}
+
 function render() {
+  document.body.dataset.lang = state.lang;
   renderLangTabs(); renderStats();
   document.querySelectorAll("#modeTabs button").forEach(b => b.classList.toggle("active", b.dataset.mode === state.mode));
-  const v = { cards: renderCards, list: renderList, quiz: renderQuiz, lessons: renderLessons, dialogs: renderDialogs, phrases: renderPhrases }[state.mode]();
+  const v = { cards: renderCards, list: renderList, quiz: renderQuiz, lessons: renderLessons, dialogs: renderDialogs, phrases: renderPhrases, translate: renderTranslate }[state.mode]();
   document.getElementById("view").innerHTML = v;
 }
 
@@ -199,7 +239,7 @@ document.addEventListener("click", e => {
   if (!t) return;
   if (t.dataset.act === "togglePhrases") { save("hidePhrases", !load("hidePhrases", false)); return render(); }
   if (t.dataset.say !== undefined) { e.stopPropagation(); return speak(t.dataset.say); }
-  if (t.dataset.lang) { state.lang = t.dataset.lang; save("lang", state.lang); state.cat = "all"; state.card = null; state.quiz = null; return render(); }
+  if (t.dataset.lang) { state.lang = t.dataset.lang; save("lang", state.lang); state.cat = "all"; state.card = null; state.quiz = null; state.trOut = ""; return render(); }
   if (t.dataset.mode) { state.mode = t.dataset.mode; if (state.mode === "quiz") state.quiz = null; render(); return window.scrollTo(0, 0); }
   if (t.dataset.opt !== undefined) return answer(+t.dataset.opt);
   if (t.dataset.lq) return lessonAnswer(t);
@@ -209,6 +249,8 @@ document.addEventListener("click", e => {
   else if (act === "know") { setBox(state.card.id, Math.min(5, (boxes()[state.card.id] || 0) + 1)); nextCard(); }
   else if (act === "again") { setBox(state.card.id, 0); nextCard(); }
   else if (act === "newquiz") newQuiz();
+  else if (act === "translate") return translate();
+  else if (act === "swapDir") { state.trDir = state.trDir === "tr" ? "" : "tr"; state.trOut = ""; }
   else return;
   render();
 });
@@ -216,13 +258,15 @@ document.addEventListener("change", e => {
   if (e.target.id === "catSel") { state.cat = e.target.value; state.card = null; state.quiz = null; render(); }
 });
 document.addEventListener("input", e => {
+  if (e.target.id === "trIn") { state.trText = e.target.value; document.getElementById("trCount").textContent = e.target.value.length + "/500"; return; }
   if (e.target.id === "search") {
     state.search = e.target.value; render();
     const s = document.getElementById("search"); s.focus(); s.setSelectionRange(s.value.length, s.value.length);
   }
 });
 document.addEventListener("keydown", e => {
-  if (state.mode !== "cards" || e.target.tagName === "INPUT") return;
+  if (e.target.id === "trIn" && e.key === "Enter" && !e.shiftKey) { e.preventDefault(); return translate(); }
+  if (state.mode !== "cards" || ["INPUT", "TEXTAREA"].includes(e.target.tagName)) return;
   if (e.key === " ") { e.preventDefault(); state.flipped = !state.flipped; render(); }
   else if (state.flipped && e.key === "ArrowRight") { setBox(state.card.id, Math.min(5, (boxes()[state.card.id] || 0) + 1)); nextCard(); render(); }
   else if (state.flipped && e.key === "ArrowLeft") { setBox(state.card.id, 0); nextCard(); render(); }

@@ -8,6 +8,7 @@
 - ⭐ **25 günlük cümle** – her dil için; ezber modunda çeviriler gizlenir, dokununca açılır
 - 🧭 **Dersler** – A1→B1 dilbilgisi, her dersin sonunda mini test
 - 💬 **Diyaloglar** – her dilde 8 günlük hayat sahnesi
+- 🔁 **Çevirici** – dil ↔ Türkçe cümle çevirisi (MyMemory ücretsiz API), çevrilen cümledeki uygulama kelimelerini gösterir
 - 🔊 Tarayıcının ses motoruyla telaffuz
 - 📱 Telefon ve tablet uyumlu (telefonda alt menü çubuğu)
 
