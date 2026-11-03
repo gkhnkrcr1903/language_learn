@@ -9,6 +9,7 @@
 - 🧭 **Dersler** – A1→B1 dilbilgisi, her dersin sonunda mini test
 - 💬 **Diyaloglar** – her dilde 8 günlük hayat sahnesi
 - 🔁 **Çevirici** – dil ↔ Türkçe cümle çevirisi (MyMemory ücretsiz API), çevrilen cümledeki uygulama kelimelerini gösterir
+- 🎮 **Oyunlaştırma** – XP ve unvanlar, günlük hedef (50 XP), 🔥 günlük seri, quiz kombosu, 11 rozet, konfeti ve ses efektleri, günün kelimesi
 - 🔊 Tarayıcının ses motoruyla telaffuz
 - 📱 Telefon ve tablet uyumlu (telefonda alt menü çubuğu)
 

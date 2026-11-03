@@ -37,19 +37,117 @@ function renderLangTabs() {
     `<button data-lang="${c}" class="${c === state.lang ? "active" : ""}">${LANG_DATA[c].flag} <span class="full">${LANG_DATA[c].name}</span></button>`).join("");
 }
 
+// --- Oyunlaştırma: XP, unvan, günlük hedef, seri, rozetler (tüm diller ortak) ---
+const DAILY_GOAL = 50, XP_PER_LEVEL = 200;
+const TITLES = ["Turist 🧳", "Gezgin 🎒", "Kaşif 🧭", "Sohbetçi 💬", "Yerli 🏡", "Dil Ustası 🎓", "Poliglot 🦉", "Efsane 🐉"];
+const today = (d = new Date()) => d.toLocaleDateString("sv");
+const game = () => load("game", { xp: 0, days: {}, streak: 0, last: "", badges: [], langs: [], bestCombo: 0 });
+const knownIn = c => { const b = load("boxes_" + c, {}); return WORDS[c].filter(w => (b[w.id] || 0) >= 3).length; };
+const BADGES = [
+  ["first", "🌱", "İlk adım", "İlk XP'ni kazan", g => g.xp > 0],
+  ["k10", "🧠", "Hafıza", "Bir dilde 10 kelime ezberle", () => LANGS.some(c => knownIn(c) >= 10)],
+  ["k50", "📚", "Kelime avcısı", "Bir dilde 50 kelime ezberle", () => LANGS.some(c => knownIn(c) >= 50)],
+  ["k250", "🏆", "Sözlük", "Bir dilin 250 kelimesinin hepsini ezberle", () => LANGS.some(c => knownIn(c) >= WORDS[c].length)],
+  ["quiz10", "🎯", "Keskin nişancı", "Quiz'den 10/10 al", () => LANGS.some(c => load("best_" + c, 0) >= 10)],
+  ["combo10", "⚡", "Kombo kralı", "Quiz'de üst üste 10 doğru", g => g.bestCombo >= 10],
+  ["s3", "🔥", "Isınıyoruz", "3 gün üst üste çalış", g => g.streak >= 3],
+  ["s7", "🌋", "Durdurulamaz", "7 gün üst üste çalış", g => g.streak >= 7],
+  ["goal", "✅", "Hedef tamam", "Günlük hedefe ulaş", g => Object.values(g.days).some(x => x >= DAILY_GOAL)],
+  ["poly", "🌍", "Dünya vatandaşı", "4 dilin hepsinde XP kazan", g => LANGS.every(c => g.langs.includes(c))],
+  ["lv5", "👑", "Dil ustası", "5. seviyeye ulaş", g => g.xp >= XP_PER_LEVEL * 4]
+];
+
+function addXP(n, why) {
+  const g = game(), t = today(), y = today(new Date(Date.now() - 864e5));
+  const before = Math.floor(g.xp / XP_PER_LEVEL), beforeDay = g.days[t] || 0;
+  if (g.last !== t) { g.streak = g.last === y ? g.streak + 1 : 1; g.last = t; }
+  g.xp += n; g.days[t] = beforeDay + n;
+  if (!g.langs.includes(state.lang)) g.langs.push(state.lang);
+  if (state.combo > g.bestCombo) g.bestCombo = state.combo;
+  save("game", g);
+  floatXP(n);
+  if (Math.floor(g.xp / XP_PER_LEVEL) > before) { celebrate(); toast(`🎉 Seviye atladın! Artık <b>${TITLES[Math.min(TITLES.length - 1, before + 1)]}</b>`); }
+  else if (beforeDay < DAILY_GOAL && g.days[t] >= DAILY_GOAL) { celebrate(); toast("✅ Günlük hedef tamam! Yarın seriyi sürdür 🔥"); }
+  checkBadges();
+  renderStats();
+}
+function checkBadges() {
+  const g = game();
+  BADGES.forEach(([id, icon, name, desc, test]) => {
+    if (!g.badges.includes(id) && test(g)) { g.badges.push(id); save("game", g); setTimeout(() => { celebrate(); toast(`${icon} Yeni rozet: <b>${name}</b>`); }, 600); }
+  });
+}
+function wordOfDay() {
+  const all = WORDS[state.lang], seed = [...today()].reduce((a, c) => a * 31 + c.charCodeAt(0), 7);
+  return all[Math.abs(seed) % all.length];
+}
+
 function renderStats() {
-  const b = boxes(), all = WORDS[state.lang];
+  const b = boxes(), all = WORDS[state.lang], g = game();
   const known = all.filter(w => (b[w.id] || 0) >= 3).length;
-  const seen = all.filter(w => b[w.id] !== undefined).length;
   const pct = Math.round(known / all.length * 100);
   const level = pct < 25 ? "A1 🐣" : pct < 55 ? "A2 🐥" : pct < 85 ? "B1 yolunda 🦅" : "B1 🏆";
+  const lv = Math.floor(g.xp / XP_PER_LEVEL), into = g.xp % XP_PER_LEVEL;
+  const dayXP = g.days[today()] || 0, goal = Math.min(100, Math.round(dayXP / DAILY_GOAL * 100));
+  const streak = g.last === today() || g.last === today(new Date(Date.now() - 864e5)) ? g.streak : 0;
+  const wd = wordOfDay();
   document.getElementById("stats").innerHTML = `
     <div class="prog">
-      <div class="prog-h"><span>${LANG_DATA[state.lang].name} · <b>${level}</b></span><span class="pct">%${pct}</span></div>
+      <div class="game">
+        <div class="ring" style="--p:${goal}" title="Günlük hedef: ${DAILY_GOAL} XP"><span>${dayXP}<small>/${DAILY_GOAL}</small></span></div>
+        <div class="who"><b>${TITLES[Math.min(TITLES.length - 1, lv)]}</b><small>Seviye ${lv + 1} · ${g.xp} XP</small>
+          <div class="bar thin"><i style="width:${into / XP_PER_LEVEL * 100}%"></i></div></div>
+        <div class="streak ${streak ? "on" : ""}" title="Günlük seri">🔥<b>${streak}</b><small>gün</small></div>
+        <button class="sound" data-act="sound" title="Ses efektleri">${load("sound", true) ? "🔔" : "🔕"}</button>
+      </div>
+      <div class="prog-h"><span>${LANG_DATA[state.lang].name} · <b>${level}</b></span><span class="pct">${known}/${all.length} ezber · rekor ${load("best_" + state.lang, 0)}/10</span></div>
       <div class="bar"><i style="width:${pct}%"></i></div>
-      <div class="nums"><span><b>${seen}</b>görülen</span><span><b>${known}</b>ezber</span><span><b>${load("best_" + state.lang, 0)}/10</b>quiz rekoru</span></div>
+      <div class="wod">🌟 Günün kelimesi: <b>${esc(wd.w)}</b> ${sayBtn(wd.w)} = ${esc(wd.tr)}</div>
+      <div class="badges">${BADGES.map(([id, icon, name, desc]) =>
+        `<span class="bd ${g.badges.includes(id) ? "got" : ""}" title="${esc(name)} — ${esc(desc)}">${icon}</span>`).join("")}</div>
     </div>`;
 }
+
+// --- Efektler: konfeti, uçan XP, bildirim, ses ---
+function toast(html) {
+  const t = document.createElement("div");
+  t.className = "toast"; t.innerHTML = html; document.body.appendChild(t);
+  setTimeout(() => t.classList.add("out"), 2600); setTimeout(() => t.remove(), 3100);
+}
+function floatXP(n) {
+  const f = document.createElement("div");
+  f.className = "xpfloat"; f.textContent = `+${n} XP`; document.body.appendChild(f);
+  setTimeout(() => f.remove(), 1000);
+}
+function celebrate() {
+  beep([523, 659, 784, 1047]);
+  const c = document.createElement("canvas"), ctx = c.getContext("2d");
+  c.className = "confetti"; c.width = innerWidth; c.height = innerHeight; document.body.appendChild(c);
+  const colors = ["#e4572e", "#f59e0b", "#16a34a", "#2563eb", "#7c3aed", "#ec4899"];
+  const ps = Array.from({ length: 140 }, () => ({ x: Math.random() * c.width, y: -20 - Math.random() * c.height * .4,
+    vx: (Math.random() - .5) * 4, vy: 2 + Math.random() * 4, r: Math.random() * 6.28, s: 5 + Math.random() * 6, col: pick(colors) }));
+  let frames = 0;
+  (function tick() {
+    ctx.clearRect(0, 0, c.width, c.height);
+    ps.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += .05; p.r += .1;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.col; ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); ctx.restore(); });
+    if (++frames < 150) requestAnimationFrame(tick); else c.remove();
+  })();
+}
+let audio;
+function beep(notes, type = "sine") {
+  if (!load("sound", true)) return;
+  try {
+    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+    notes.forEach((f, i) => {
+      const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + i * .09;
+      o.type = type; o.frequency.value = f; o.connect(g); g.connect(audio.destination);
+      g.gain.setValueAtTime(.12, t); g.gain.exponentialRampToValueAtTime(.001, t + .25);
+      o.start(t); o.stop(t + .25);
+    });
+  } catch {}
+}
+const goodSound = () => beep([660, 880]), badSound = () => beep([220, 180], "triangle");
 
 function catSelect() {
   const cats = Object.keys(LANG_DATA[state.lang].cats);
@@ -87,6 +185,15 @@ function renderCards() {
     `<button class="btn acc" data-act="flip">Çevir</button><button class="btn" data-act="skip">Geç ⏭</button>`}</div>`;
 }
 
+function cardKnow() {
+  const nb = Math.min(5, (boxes()[state.card.id] || 0) + 1);
+  setBox(state.card.id, nb); goodSound();
+  addXP(nb === 3 ? 15 : 10);
+  if (nb === 3) toast(`🧠 <b>${esc(state.card.w)}</b> ezberlendi!`);
+  nextCard();
+}
+function cardAgain() { setBox(state.card.id, 0); addXP(2); nextCard(); }
+
 // --- Liste ---
 function renderList() {
   const q = (state.search || "").toLowerCase(), b = boxes();
@@ -119,7 +226,7 @@ function renderQuiz() {
     <div class="btns"><button class="btn acc" data-act="newquiz">Yeni quiz</button></div>`;
   }
   const q = z.qs[z.i];
-  return `<div class="toolbar">${catSelect()}<span class="stat">Soru <b>${z.i + 1}</b>/10 · Puan <b>${z.score}</b></span></div>
+  return `<div class="toolbar">${catSelect()}<span class="stat">Soru <b>${z.i + 1}</b>/10 · Puan <b>${z.score}</b></span>${state.combo >= 2 ? `<span class="combo">🔥 x${state.combo}</span>` : ""}</div>
   <div class="quiz"><div class="q">${q.toTr ? esc(q.w.w) + " " + sayBtn(q.w.w) : esc(q.w.tr)}</div>
   <div class="opts">${q.opts.map((o, k) => `<button data-opt="${k}">${esc(q.toTr ? o.tr : o.w)}</button>`).join("")}</div>
   <div class="feedback" id="fb"></div></div>`;
@@ -132,11 +239,22 @@ function answer(k) {
   const btns = document.querySelectorAll(".opts button");
   btns[q.opts.indexOf(q.w)].classList.add("right");
   if (!ok) btns[k].classList.add("wrong");
-  if (ok) { z.score++; setBox(q.w.id, Math.min(5, (boxes()[q.w.id] || 0) + 1)); } else setBox(q.w.id, 0);
+  if (ok) {
+    z.score++; state.combo = (state.combo || 0) + 1; setBox(q.w.id, Math.min(5, (boxes()[q.w.id] || 0) + 1));
+    goodSound(); addXP(10 + Math.min(state.combo - 1, 5) * 2);
+    if (state.combo % 5 === 0) toast(`⚡ ${state.combo}'li kombo!`);
+  } else { state.combo = 0; setBox(q.w.id, 0); badSound(); }
   document.getElementById("fb").innerHTML = (ok ? pick(CHEERS) : pick(OOPS) + ` Doğrusu: ${esc(q.w.w)} = ${esc(q.w.tr)}`) +
     `<div class="ex" style="font-weight:400">${esc(q.w.ex)}<div class="t">${esc(q.w.exTr)}</div></div>`;
   if (ok) speak(q.w.w);
-  setTimeout(() => { z.i++; z.answered = false; render(); }, ok ? 1400 : 3000);
+  setTimeout(() => {
+    z.i++; z.answered = false;
+    if (z.i >= z.qs.length) {
+      if (z.score > load("best_" + state.lang, 0)) save("best_" + state.lang, z.score);
+      if (z.score === 10) { celebrate(); addXP(30); toast("🎯 Kusursuz! +30 XP bonus"); } else if (z.score >= 8) celebrate();
+    }
+    render();
+  }, ok ? 1400 : 3000);
 }
 
 // --- Dersler & diyaloglar ---
@@ -162,12 +280,14 @@ function lessonAnswer(btn) {
   bs[right].classList.add("right");
   if (k !== right) bs[k].classList.add("wrong");
   box.dataset.ok = k === right ? "1" : "";
+  if (k === right) { goodSound(); addXP(5); } else badSound();
   box.querySelector(".feedback").textContent = (k === right ? pick(CHEERS) : pick(OOPS)) + (why ? " — " + why : "");
   const all = btn.closest(".mini").querySelectorAll(".mq");
   if ([...all].every(m => m.dataset.done)) {
     const d = load("lessons_" + state.lang, {});
     d[i] = [...all].filter(m => m.dataset.ok).length;
     save("lessons_" + state.lang, d);
+    if (d[i] === all.length) { celebrate(); addXP(20); toast("🧪 Mini test tam puan! +20 XP"); }
   }
 }
 function renderDialogs() {
@@ -246,8 +366,9 @@ document.addEventListener("click", e => {
   const act = t.id === "flash" ? "flip" : t.dataset.act;
   if (act === "flip") { state.flipped = !state.flipped; if (state.flipped) speak(state.card.w); }
   else if (act === "skip") nextCard();
-  else if (act === "know") { setBox(state.card.id, Math.min(5, (boxes()[state.card.id] || 0) + 1)); nextCard(); }
-  else if (act === "again") { setBox(state.card.id, 0); nextCard(); }
+  else if (act === "know") cardKnow();
+  else if (act === "again") cardAgain();
+  else if (act === "sound") save("sound", !load("sound", true));
   else if (act === "newquiz") newQuiz();
   else if (act === "translate") return translate();
   else if (act === "swapDir") { state.trDir = state.trDir === "tr" ? "" : "tr"; state.trOut = ""; }
@@ -268,8 +389,8 @@ document.addEventListener("keydown", e => {
   if (e.target.id === "trIn" && e.key === "Enter" && !e.shiftKey) { e.preventDefault(); return translate(); }
   if (state.mode !== "cards" || ["INPUT", "TEXTAREA"].includes(e.target.tagName)) return;
   if (e.key === " ") { e.preventDefault(); state.flipped = !state.flipped; render(); }
-  else if (state.flipped && e.key === "ArrowRight") { setBox(state.card.id, Math.min(5, (boxes()[state.card.id] || 0) + 1)); nextCard(); render(); }
-  else if (state.flipped && e.key === "ArrowLeft") { setBox(state.card.id, 0); nextCard(); render(); }
+  else if (state.flipped && e.key === "ArrowRight") { cardKnow(); render(); }
+  else if (state.flipped && e.key === "ArrowLeft") { cardAgain(); render(); }
 });
 
 render();

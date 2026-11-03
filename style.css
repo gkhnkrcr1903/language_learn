@@ -71,6 +71,43 @@ footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 28
 .bar > i { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); border-radius: 99px; transition: width .5s; min-width: 4px; }
 .nums { display: flex; justify-content: space-around; margin-top: 10px; text-align: center; font-size: .78rem; color: var(--muted); }
 .nums b { display: block; font-size: 1.15rem; color: var(--text); }
+/* --- Oyun paneli --- */
+.game { display: flex; align-items: center; gap: 14px; padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px dashed var(--line); }
+.ring { --p: 0; flex: 0 0 58px; height: 58px; border-radius: 50%; display: grid; place-items: center;
+  background: conic-gradient(var(--accent) calc(var(--p) * 1%), var(--soft) 0); }
+.ring span { width: 46px; height: 46px; border-radius: 50%; background: var(--card); display: grid; place-items: center; font-weight: 800; font-size: .9rem; line-height: 1; }
+.ring small { font-size: .6rem; color: var(--muted); display: block; }
+.who { flex: 1; min-width: 0; }
+.who b { display: block; font-size: 1.05rem; }
+.who small { color: var(--muted); }
+.bar.thin { height: 6px; margin-top: 4px; }
+.streak { text-align: center; line-height: 1.1; filter: grayscale(1); opacity: .5; }
+.streak.on { filter: none; opacity: 1; animation: flame 1.6s ease-in-out infinite; }
+.streak b { display: block; font-size: 1.1rem; }
+.streak small { font-size: .65rem; color: var(--muted); }
+@keyframes flame { 50% { transform: scale(1.08); } }
+.sound { border: none; background: var(--soft); border-radius: 50%; width: 36px; height: 36px; cursor: pointer; font-size: 1rem; }
+.wod { margin-top: 10px; font-size: .92rem; }
+.badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.bd { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 10px; background: var(--soft); filter: grayscale(1); opacity: .35; cursor: help; }
+.bd.got { filter: none; opacity: 1; background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.combo { background: linear-gradient(90deg, #f59e0b, #ef4444); color: #fff; font-weight: 800; padding: 4px 12px; border-radius: 99px; animation: flame .8s infinite; }
+
+/* --- Efektler --- */
+.toast { position: fixed; left: 50%; top: 84px; transform: translateX(-50%); z-index: 60; background: var(--text); color: var(--bg);
+  padding: 12px 20px; border-radius: 14px; font-weight: 700; box-shadow: 0 10px 30px rgba(0,0,0,.25); animation: drop .35s ease; max-width: calc(100vw - 32px); text-align: center; }
+.toast.out { opacity: 0; transform: translate(-50%, -12px); transition: .4s; }
+@keyframes drop { from { opacity: 0; transform: translate(-50%, -20px) scale(.95); } }
+.xpfloat { position: fixed; left: 50%; top: 45%; z-index: 55; transform: translateX(-50%); color: var(--accent); font-weight: 800; font-size: 1.4rem;
+  pointer-events: none; animation: rise 1s ease-out forwards; text-shadow: 0 2px 8px rgba(0,0,0,.15); }
+@keyframes rise { to { opacity: 0; transform: translate(-50%, -70px); } }
+.confetti { position: fixed; inset: 0; z-index: 50; pointer-events: none; }
+.opts button.right { animation: bounce .4s; }
+.opts button.wrong { animation: shake .35s; }
+@keyframes bounce { 40% { transform: scale(1.06); } }
+@keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+@media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
+
 .stat { background: var(--soft); border-radius: 99px; padding: 6px 12px; font-size: .85rem; }
 .stat b { color: var(--accent); }
 
