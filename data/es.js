@@ -344,5 +344,58 @@ LANG_DATA.es = {
       ["A", "¿Tiene fiebre?", "Ateşiniz var mı?"],
       ["B", "Creo que sí, anoche tenía treinta y ocho.", "Sanırım evet, dün gece otuz sekizdi."],
       ["A", "Le recomiendo que descanse y beba mucha agua.", "Dinlenmenizi ve bol su içmenizi öneririm."]]}
+    ,{ title: "🏨 En el hotel", lines: [
+      ["A", "Buenas tardes, tengo una reserva a nombre de Yılmaz.", "İyi günler, Yılmaz adına rezervasyonum var."],
+      ["B", "Sí, una habitación doble para tres noches.", "Evet, üç gece için çift kişilik oda."],
+      ["A", "¿El desayuno está incluido?", "Kahvaltı dahil mi?"],
+      ["B", "Sí, de siete a diez en el comedor.", "Evet, yediden ona kadar yemek salonunda."],
+      ["A", "¿Y cuál es la contraseña del wifi?", "Wifi şifresi ne?"],
+      ["B", "Está en la tarjeta de la habitación. ¡Que disfrute!", "Oda kartının üzerinde. İyi eğlenceler!"]]},
+    { title: "🛒 En el supermercado", lines: [
+      ["A", "Perdone, ¿dónde está la leche?", "Pardon, süt nerede?"],
+      ["B", "En el pasillo cinco, al fondo.", "Beşinci koridorda, en dipte."],
+      ["A", "Gracias. ¿Me da una bolsa, por favor?", "Teşekkürler. Bir poşet verir misiniz?"],
+      ["B", "Claro, son diez céntimos. ¿Paga con tarjeta?", "Tabii, on sent. Kartla mı ödüyorsunuz?"],
+      ["A", "Sí, con tarjeta.", "Evet, kartla."]]},
+    { title: "🍽️ En el restaurante", lines: [
+      ["A", "¿Ya saben qué van a pedir?", "Ne sipariş edeceğinize karar verdiniz mi?"],
+      ["B", "Sí, para mí el menú del día.", "Evet, benim için günün menüsü."],
+      ["A", "¿Y para beber?", "İçecek olarak?"],
+      ["B", "Una botella de agua sin gas.", "Bir şişe sade su."],
+      ["A", "¿Algo de postre?", "Tatlı bir şey?"],
+      ["B", "No, gracias. La cuenta cuando pueda.", "Hayır teşekkürler. Müsait olduğunuzda hesap."]]},
+    { title: "🎉 Plan para el fin de semana (B1)", lines: [
+      ["A", "¿Qué vas a hacer este finde?", "Bu hafta sonu ne yapacaksın?"],
+      ["B", "Nada especial. Si hace buen tiempo, me gustaría ir a la playa.", "Özel bir şey yok. Hava güzel olursa plaja gitmek isterim."],
+      ["A", "¡Buena idea! Podríamos ir juntos.", "İyi fikir! Birlikte gidebiliriz."],
+      ["B", "Vale, pero hace falta que salgamos temprano.", "Tamam ama erken çıkmamız lazım."],
+      ["A", "Sin problema, te recojo a las ocho.", "Sorun değil, seni sekizde alırım."]]}
+  ],
+  phrases: [
+    ["No entiendo.", "Anlamıyorum.", "Hayat kurtarır!"],
+    ["¿Puede repetir, por favor?", "Tekrar eder misiniz lütfen?"],
+    ["¿Habla inglés?", "İngilizce konuşuyor musunuz?"],
+    ["¿Cómo se dice … en español?", "… İspanyolca nasıl denir?"],
+    ["Quisiera…", "… istiyorum (kibar)", "'Quiero'dan daha kibar."],
+    ["¿Cuánto cuesta?", "Ne kadar?"],
+    ["La cuenta, por favor.", "Hesap lütfen."],
+    ["¿Dónde está el baño?", "Tuvalet nerede?"],
+    ["Lo siento mucho.", "Çok üzgünüm."],
+    ["No pasa nada.", "Önemli değil / Sorun yok.", "Biri özür dilediğinde."],
+    ["Más despacio, por favor.", "Daha yavaş lütfen."],
+    ["¡Me encanta!", "Bayıldım!"],
+    ["¿Qué me recomienda?", "Ne önerirsiniz?"],
+    ["Tengo una reserva.", "Rezervasyonum var."],
+    ["¿Puedo pagar con tarjeta?", "Kartla ödeyebilir miyim?"],
+    ["Hay un problema.", "Bir sorun var.", "'hay' = var."],
+    ["Estoy perdido.", "Kayboldum."],
+    ["¿Me puede ayudar?", "Bana yardım edebilir misiniz?"],
+    ["Depende.", "Duruma bağlı."],
+    ["¡Qué bien!", "Ne güzel!"],
+    ["¡Buen provecho!", "Afiyet olsun!"],
+    ["¡Nos vemos!", "Görüşürüz!"],
+    ["¿En serio?", "Ciddi misin?"],
+    ["Tengo prisa.", "Acelem var."],
+    ["¡Qué va!", "Ne münasebet! / Yok canım!", "Çok İspanyol bir ifade."]
   ]
 };

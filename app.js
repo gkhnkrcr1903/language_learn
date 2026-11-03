@@ -1,5 +1,5 @@
 // Dil Macerası — tek sayfa, bağımlılıksız uygulama
-const LANGS = ["es", "de", "it"];
+const LANGS = ["es", "de", "it", "fr"];
 const state = { lang: load("lang", "es"), mode: "cards", cat: "all", card: null, flipped: false, quiz: null };
 
 // Kelimeleri düz listeye çevir: {id, cat, w, tr, ex, exTr, tip}
@@ -34,7 +34,7 @@ const pick = a => a[Math.floor(Math.random() * a.length)];
 
 function renderLangTabs() {
   document.getElementById("langTabs").innerHTML = LANGS.map(c =>
-    `<button data-lang="${c}" class="${c === state.lang ? "active" : ""}">${LANG_DATA[c].flag} ${LANG_DATA[c].name}</button>`).join("");
+    `<button data-lang="${c}" class="${c === state.lang ? "active" : ""}">${LANG_DATA[c].flag} <span class="full">${LANG_DATA[c].name}</span></button>`).join("");
 }
 
 function renderStats() {
@@ -176,19 +176,31 @@ function renderDialogs() {
     ${d.lines.map(([who, t, tr]) => `<div class="line"><b>${esc(who)}</b><div>${esc(t)} ${sayBtn(t)}<span class="t">${esc(tr)}</span></div></div>`).join("")}</details>`).join("");
 }
 
+// Günlük cümleler: [cümle, çeviri, ipucu?] — "ezber modu"nda çeviri gizli, dokununca açılır
+function renderPhrases() {
+  const hide = load("hidePhrases", false);
+  return `<div class="toolbar"><button class="btn ${hide ? "acc" : ""}" data-act="togglePhrases">${hide ? "🙈 Ezber modu açık" : "👀 Ezber modu: çevirileri gizle"}</button></div>
+  <div class="list">${LANG_DATA[state.lang].phrases.map(([p, tr, tip], i) =>
+    `<div class="row phrase ${hide ? "hidden" : ""}" data-ph="${i}"><div class="h"><span><b>${i + 1}.</b> <span class="w">${esc(p)}</span> ${sayBtn(p)}</span></div>
+    <div class="m">${esc(tr)}</div>${tip ? `<small>💡 ${esc(tip)}</small>` : ""}</div>`).join("")}</div>`;
+}
+
 function render() {
   renderLangTabs(); renderStats();
   document.querySelectorAll("#modeTabs button").forEach(b => b.classList.toggle("active", b.dataset.mode === state.mode));
-  const v = { cards: renderCards, list: renderList, quiz: renderQuiz, lessons: renderLessons, dialogs: renderDialogs }[state.mode]();
+  const v = { cards: renderCards, list: renderList, quiz: renderQuiz, lessons: renderLessons, dialogs: renderDialogs, phrases: renderPhrases }[state.mode]();
   document.getElementById("view").innerHTML = v;
 }
 
 document.addEventListener("click", e => {
+  const ph = e.target.closest(".phrase.hidden");
+  if (ph && !e.target.closest("button")) return ph.classList.add("shown");
   const t = e.target.closest("button, #flash");
   if (!t) return;
+  if (t.dataset.act === "togglePhrases") { save("hidePhrases", !load("hidePhrases", false)); return render(); }
   if (t.dataset.say !== undefined) { e.stopPropagation(); return speak(t.dataset.say); }
   if (t.dataset.lang) { state.lang = t.dataset.lang; save("lang", state.lang); state.cat = "all"; state.card = null; state.quiz = null; return render(); }
-  if (t.dataset.mode) { state.mode = t.dataset.mode; if (state.mode === "quiz") state.quiz = null; return render(); }
+  if (t.dataset.mode) { state.mode = t.dataset.mode; if (state.mode === "quiz") state.quiz = null; render(); return window.scrollTo(0, 0); }
   if (t.dataset.opt !== undefined) return answer(+t.dataset.opt);
   if (t.dataset.lq) return lessonAnswer(t);
   const act = t.id === "flash" ? "flip" : t.dataset.act;

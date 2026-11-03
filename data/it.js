@@ -336,5 +336,57 @@ LANG_DATA.it = {
       ["A", "Una bottiglia di acqua frizzante. Cosa ci consiglia?", "Bir şişe maden suyu. Ne önerirsiniz?"],
       ["B", "Vi consiglierei le tagliatelle al ragù, sono la specialità della casa.", "Ragùlu tagliatelle öneririm, evin spesiyali."],
       ["A", "Perfetto! E alla fine vorremmo il conto, per favore.", "Mükemmel! Sonunda da hesabı rica ederiz."]]}
+    ,{ title: "🏨 In albergo", lines: [
+      ["A", "Buonasera, ho una prenotazione a nome Şahin.", "İyi akşamlar, Şahin adına rezervasyonum var."],
+      ["B", "Sì, una camera matrimoniale per tre notti.", "Evet, üç gece için çift kişilik oda."],
+      ["A", "La colazione è inclusa?", "Kahvaltı dahil mi?"],
+      ["B", "Sì, dalle sette alle dieci.", "Evet, yediden ona kadar."],
+      ["A", "E la password del wifi?", "Peki wifi şifresi?"],
+      ["B", "È sul retro della chiave. Buon soggiorno!", "Anahtarın arkasında. İyi konaklamalar!"]]},
+    { title: "🛒 Al supermercato", lines: [
+      ["A", "Scusi, dove trovo il latte?", "Affedersiniz, sütü nerede bulurum?"],
+      ["B", "Nel reparto frigo, in fondo a destra.", "Soğuk reyonda, en dipte sağda."],
+      ["A", "Grazie. Posso avere un sacchetto?", "Teşekkürler. Bir poşet alabilir miyim?"],
+      ["B", "Certo, sono dieci centesimi. Paga con la carta?", "Tabii, on sent. Kartla mı ödüyorsunuz?"],
+      ["A", "Sì, grazie.", "Evet, teşekkürler."]]},
+    { title: "📞 Prenotare dal medico", lines: [
+      ["A", "Studio medico, buongiorno.", "Muayenehane, günaydın."],
+      ["B", "Buongiorno, vorrei prendere un appuntamento.", "Günaydın, randevu almak istiyorum."],
+      ["A", "Giovedì alle tre va bene?", "Perşembe saat üç uygun mu?"],
+      ["B", "Perfetto. Mi chiamo Ece Arslan.", "Mükemmel. Adım Ece Arslan."],
+      ["A", "Può ripetere il cognome, per favore?", "Soyadınızı tekrar eder misiniz lütfen?"]]},
+    { title: "🎉 Programmi per il weekend (B1)", lines: [
+      ["A", "Che fai questo fine settimana?", "Bu hafta sonu ne yapıyorsun?"],
+      ["B", "Niente di speciale. Se fa bel tempo, mi piacerebbe andare al mare.", "Özel bir şey yok. Hava güzel olursa denize gitmek isterim."],
+      ["A", "Bella idea! Potremmo andarci insieme.", "Güzel fikir! Birlikte gidebiliriz."],
+      ["B", "Volentieri, ma bisogna che partiamo presto.", "Memnuniyetle, ama erken çıkmamız lazım."],
+      ["A", "Nessun problema, passo a prenderti alle otto.", "Sorun değil, sekizde seni almaya gelirim."]]}
+  ],
+  phrases: [
+    ["Non capisco.", "Anlamıyorum.", "Hayat kurtarır!"],
+    ["Può ripetere, per favore?", "Tekrar eder misiniz lütfen?"],
+    ["Parla inglese?", "İngilizce konuşuyor musunuz?"],
+    ["Come si dice … in italiano?", "… İtalyanca nasıl denir?"],
+    ["Vorrei…", "… isterim (kibar)", "Her siparişin başı."],
+    ["Quanto costa?", "Ne kadar?"],
+    ["Il conto, per favore.", "Hesap lütfen."],
+    ["Dov'è il bagno?", "Tuvalet nerede?"],
+    ["Mi dispiace.", "Üzgünüm."],
+    ["Non fa niente.", "Önemli değil.", "Biri özür dilediğinde."],
+    ["Più piano, per favore.", "Daha yavaş lütfen."],
+    ["Mi piace tantissimo!", "Çok hoşuma gitti!"],
+    ["Cosa mi consiglia?", "Ne önerirsiniz?"],
+    ["Ho una prenotazione.", "Rezervasyonum var."],
+    ["Posso pagare con la carta?", "Kartla ödeyebilir miyim?"],
+    ["C'è un problema.", "Bir sorun var.", "'c'è' = var, çoğul 'ci sono'."],
+    ["Mi sono perso.", "Kayboldum.", "Kadın: mi sono persa."],
+    ["Mi può aiutare?", "Bana yardım edebilir misiniz?"],
+    ["Dipende.", "Duruma bağlı."],
+    ["Buon appetito!", "Afiyet olsun!"],
+    ["Ci vediamo!", "Görüşürüz!"],
+    ["Davvero?", "Gerçekten mi?"],
+    ["Ho fretta.", "Acelem var."],
+    ["Boh!", "Bilmem ki! 🤷", "İtalyanların omuz silkme sesi."],
+    ["Dai!", "Hadi! / Yapma ya!", "Bağlama göre her şey olabilir 😄"]
   ]
 };
